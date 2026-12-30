@@ -1,0 +1,25 @@
+version: 1
+platform_mapping:
+  target_stack: Microsoft Fabric (Lakehouse / Warehouse) + Power BI (Direct Lake)
+  mart_table: mart_asin_daily_kpis
+
+metrics:
+  - name: net_sales_eur
+    grain: [order_date, marketplace_id, asin]
+    formula: gross_sales_eur - refunds_eur
+    owners: [finance, category_management]
+
+  - name: unit_session_pct
+    grain: [order_date, marketplace_id, asin]
+    formula: units_ordered / NULLIF(sessions, 0)
+    owners: [marketplace_ops]
+
+  - name: tacos
+    grain: [order_date, marketplace_id, asin]
+    formula: ad_spend_eur / NULLIF(net_sales_eur, 0)
+    owners: [ppc_team, finance]
+
+  - name: contribution_margin_eur
+    grain: [order_date, marketplace_id, asin]
+    formula: net_sales_eur - cogs_eur - marketplace_fees_eur - ad_spend_eur
+    owners: [finance, leadership]
