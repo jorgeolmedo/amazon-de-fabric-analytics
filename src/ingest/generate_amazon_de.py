@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -37,7 +38,7 @@ def generate_amazon_de_data(
             page_views = int(sessions * rng.uniform(1.35, 1.85))
             conv_rate = float(np.clip(rng.normal(0.085, 0.015), 0.02, 0.18))
 
-            demand = int(round(sessions * conv_rate))
+            demand = round(sessions * conv_rate)
             units_ordered = min(demand, stock)
             stock = max(0, stock - units_ordered)
 
